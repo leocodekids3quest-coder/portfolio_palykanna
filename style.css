@@ -1,0 +1,653 @@
+/* =========================================
+   ЗАГАЛЬНІ НАЛАШТУВАННЯ
+   ========================================= */
+
+
+/* CSS-змінні — кольори і шрифти в одному місці */
+:root {
+  --color-bg:        #ed9b9bd2;      /* фон сайту */
+  --color-surface:   #faf3f578;      /* фон секцій */
+  --color-card:      #16213e;      /* фон карток */
+  --color-accent:    #962f49;      /* основний акцент — червоний */
+  --color-accent2:   #c26a6a;      /* другорядний акцент — жовтий */
+  --color-text:      #9d3838de;      /* основний текст */
+  --color-muted:     hwb(67 67% 67%);         /* приглушений текст */
+  --radius:          34px;
+  --shadow:          0 18px 27px rgba(0,0,0,0.4);
+  --transition:      0.40s ease;
+  --font-head:       'Roboto Slab', normal;
+  --font-body:       'Roboto Slab', sans-serif;
+}
+* Скидання відступів */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+/* Плавна прокрутка */
+html { scroll-behavior: smooth; }
+
+/* Основне тіло */
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.7;
+}
+
+
+/* Контейнер — обмежує ширину і центрує */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+
+
+/* Заголовок секції */
+.section-title {
+  font-family: var(--font-head);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  color: var(--color-accent);
+  margin-bottom: 2rem;
+  position: relative;
+  display: inline-block;
+}
+
+
+/* Підкреслення заголовка */
+.section-title::after {
+  content: '';
+  display: block;
+  height: 4px;
+  width: 50%;
+  background: var(--color-accent2);
+  border-radius: 2px;
+  margin-top: 6px;
+}
+/* =========================================
+   КНОПКИ
+   ========================================= */
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  background: var(--color-accent);
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  border: 2px solid var(--color-accent);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+
+.btn:hover {
+  background: transparent;
+  color: var(--color-accent);
+}
+
+
+/* Прозора кнопка */
+.btn--outline {
+  background: transparent;
+  color: var(--color-accent);
+  margin-left: 12px;
+}
+
+
+.btn--outline:hover {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+
+/* Маленька кнопка на картці проєкту */
+.btn--sm {
+  padding: 8px 18px;
+  font-size: 0.9rem;
+  margin-top: 10px;
+}
+
+
+
+
+/* =========================================
+   ХЕДЕР
+   ========================================= */
+.header {
+  position: fixed;       /* прикріплений зверху при скролі */
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(15, 15, 26, 0.92);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(233, 69, 96, 0.2);
+}
+
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+/* Логотип */
+.logo {
+  font-family: var(--font-head);
+  font-size: 1.4rem;
+  color: var(--color-accent);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+}
+
+
+/* Навігаційні посилання */
+.nav {
+  display: flex;
+  gap: 2rem;
+}
+
+
+.nav__link {
+  text-decoration: none;
+  color: var(--color-text);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: var(--transition);
+  position: relative;
+}
+
+
+/* Підкреслення при наведенні */
+.nav__link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-accent);
+  transition: width var(--transition);
+}
+
+
+.nav__link:hover { color: var(--color-accent); }
+.nav__link:hover::after { width: 100%; }
+
+/* =========================================
+   ГОЛОВНА СЕКЦІЯ (HERO)
+   ========================================= */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 0 60px;
+  background:
+    radial-gradient(ellipse at 70% 50%, rgba(233,69,96,0.15) 0%, transparent 60%),
+    var(--color-bg);
+}
+
+
+.hero__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+
+.hero__text { flex: 1; }
+
+
+.hero__tag {
+  color: var(--color-accent2);
+  font-weight: 600;
+  font-size: 2.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+
+.hero__name {
+  font-family: var(--font-head);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  /* Градієнтний текст */
+  background: linear-gradient(135deg, #fff 30%, var(--color-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+
+.hero__desc {
+  font-size: 1.1rem;
+  color: var(--color-muted);
+  margin-bottom: 2rem;
+  max-width: 480px;
+}
+
+
+/* Фото у головній секції */
+.hero__photo {
+  flex-shrink: 0;
+  width: 280px;
+  height: 280px;
+}
+
+
+.hero__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--color-accent);
+  box-shadow: 0 0 40px rgba(233,69,96,0.3);
+}
+
+
+/* =========================================
+   ПРО МЕНЕ
+   ========================================= */
+/* =========================================
+   ПРО МЕНЕ
+   ========================================= */
+.about {
+  padding: 100px 0;
+  background: var(--color-surface);
+}
+
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+
+/* Список фактів */
+.about__facts {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+
+.about__facts li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  background: var(--color-card);
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  border-left: 4px solid var(--color-accent);
+}
+
+
+.fact-icon { font-size: 1.3rem; }
+
+
+/* Текст про себе */
+.about__bio p {
+  margin-bottom: 1rem;
+  color: var(--color-muted);
+}
+
+
+/* Бейджі навичок */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 1.2rem;
+}
+
+
+.skill-badge {
+  background: var(--color-card);
+  color: var(--color-accent2);
+  border: 1px solid var(--color-accent2);
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* =========================================
+   ПРОЄКТИ
+   ========================================= */
+/* =========================================
+   ПРОЄКТИ
+   ========================================= */
+.projects {
+  padding: 100px 0;
+  background: var(--color-bg);
+}
+
+
+/* Блок одного інструменту */
+.projects__tool-block {
+  margin-bottom: 60px;
+}
+
+
+.projects__tool-block:last-child {
+  margin-bottom: 0;
+}
+
+
+/* Лейбл інструменту */
+.projects__tool-label {
+  margin-bottom: 20px;
+}
+
+
+.tool-badge {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+
+.tool-badge--tinkercad {
+  background: rgba(255, 107, 53, 0.15);
+  color: #ff6b35;
+  border: 1px solid rgba(255, 107, 53, 0.35);
+}
+
+
+.tool-badge--canva {
+  background: rgba(0, 198, 177, 0.15);
+  color: #00c6b1;
+  border: 1px solid rgba(0, 198, 177, 0.35);
+}
+
+
+.tool-badge--figma {
+  background: rgba(162, 89, 255, 0.15);
+  color: #a259ff;
+  border: 1px solid rgba(162, 89, 255, 0.35);
+}
+
+
+/* Сітки */
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+
+/* Canva — одна картка, але не на всю ширину */
+.projects__grid--single {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+
+/* Figma — 7 карток: рядок 3 + рядок 3 + рядок 1 по центру */
+.projects__grid--creatives {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+
+.projects__grid--creatives .project-card:last-child:nth-child(3n - 2) {
+  grid-column: 1 / 2;
+}
+
+
+.projects__grid--creatives .project-card:last-child:nth-child(3n - 1) {
+  grid-column: 2 / 3;
+}
+
+
+/* 7-ма картка — по центру */
+.projects__grid--creatives .project-card:nth-child(7) {
+  grid-column: 2 / 3;
+}
+
+
+/* Картка проєкту */
+.project-card {
+  background: var(--color-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), box-shadow var(--transition);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 40px rgba(233, 69, 96, 0.25);
+}
+
+
+.project-card__img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  background: #1e293b;
+}
+
+
+.project-card__body {
+  padding: 20px;
+}
+
+
+.project-card__body h3 {
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+
+/* =========================================
+   КОНТАКТИ
+   ========================================= */
+.contact {
+  padding: 100px 0;
+  background: var(--color-surface);
+}
+
+
+.contact__inner {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 60px;
+  align-items: start;
+}
+
+
+.contact__info p {
+  color: var(--color-muted);
+  margin-bottom: 1.5rem;
+}
+
+
+.contact__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 1rem;
+}
+
+
+/* Форма */
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+
+.form-group label {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--color-accent2);
+}
+
+
+.form-group input,
+.form-group textarea {
+  background: var(--color-card);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  padding: 12px 16px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: border-color var(--transition);
+  outline: none;
+  resize: none;
+}
+
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--color-accent);
+}
+
+
+/* Повідомлення про успіх */
+.form-success {
+  display: none;
+  color: #4ade80;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-top: 6px;
+}
+
+/* =========================================
+   ФУТЕР
+   ========================================= */
+.footer {
+  background: #07070f;
+  padding: 30px 0;
+  border-top: 1px solid rgba(233,69,96,0.2);
+}
+
+
+.footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+
+.footer__copy {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+
+.footer__socials {
+  display: flex;
+  gap: 16px;
+}
+
+
+.footer__social-link {
+  color: var(--color-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color var(--transition);
+}
+
+
+.footer__social-link:hover { color: var(--color-accent); }
+
+/* =========================================
+   АДАПТИВНІСТЬ
+   ========================================= */
+/* Планшет */
+@media (max-width: 900px) {
+  .projects__grid { grid-template-columns: repeat(2, 1fr); }
+  .about__grid    { grid-template-columns: 1fr; }
+  .contact__inner { grid-template-columns: 1fr; gap: 40px; }
+  .hero__photo    { width: 220px; height: 220px; }
+}
+
+
+/* Телефон */
+@media (max-width: 600px) {
+
+
+  /* Ховаємо навігацію */
+  .nav { display: none; }
+
+
+  /* Головна секція — колонка */
+  .hero__inner {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+
+  .hero__desc { max-width: 100%; }
+
+
+  .btn--outline { margin-left: 0; margin-top: 10px; }
+
+
+  /* Проєкти — одна колонка */
+  .projects__grid { grid-template-columns: 1fr; }
+
+
+  /* Футер — колонка */
+  .footer__inner { flex-direction: column; text-align: center; }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
